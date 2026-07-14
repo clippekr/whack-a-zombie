@@ -1,0 +1,166 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+#gameContainer {
+  position: relative;
+  background: #000;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+canvas {
+  display: block;
+  margin: 0 auto;
+}
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+  z-index: 10;
+}
+
+#toolbar {
+  position: absolute;
+  top: 160px;
+  left: 0;
+  width: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10;
+}
+
+.powerup-btn {
+  width: 100%;
+  flex: 1;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #4caf50;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: Arial, sans-serif;
+  padding: 5px 0;
+  box-sizing: border-box;
+}
+
+.powerup-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.powerup-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#overlay-win,
+#overlay-lose {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+}
+
+#overlay-win > div,
+#overlay-lose > div {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+#overlay-win h2,
+#overlay-lose h2 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+}
+
+#overlay-win p,
+#overlay-lose p {
+  margin: 10px 0;
+  color: #333;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Mobile-friendly viewport settings */
+@viewport {
+  width: device-width;
+  zoom: 1;
+}
+
+@media (max-width: 768px) {
+  body {
+    width: 100%;
+    height: 100%;
+  }
+
+  .powerup-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+
+  #overlay-win > div,
+  #overlay-lose > div {
+    width: 90%;
+    max-width: 300px;
+  }
+}
